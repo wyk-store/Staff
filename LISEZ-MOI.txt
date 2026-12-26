@@ -1,0 +1,8 @@
+1. Nouveau projet Supabase : exécuter supabase.sql. Désactiver les inscriptions publiques.
+2. Créer chaque livreur dans Authentication, puis une ligne dans "livreurs" (id = son UID, zones = {"Nom exact de la zone"}).
+3. Déployer : supabase functions deploy recevoir-commande --no-verify-jwt
+   puis : supabase secrets set WEBHOOK_SECRET=une-longue-valeur
+4. Ancien projet Supabase > Database > Webhooks : table orders (Insert, Update), URL de la fonction, en-tête x-secret.
+5. Cloudinary : créer un upload preset "unsigned" (images seulement, taille limitée).
+6. Remplir config.js (clé anon uniquement, jamais service_role), publier sur un nouveau dépôt, ajouter le DNS "livraison".
+Le code à 4 chiffres est dans la table "codes" : à envoyer au client par WhatsApp.
