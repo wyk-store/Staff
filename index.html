@@ -1,67 +1,56 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>WYK Livraison</title>
-<style>
-:root{--r:#E8192C;--f:#fff;--t:#17171a;--l:#e4e4e8;color-scheme:light}
-*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;background:var(--f);color:var(--t);padding-bottom:80px}
-header{background:var(--r);color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center}
-main{padding:16px;max-width:520px;margin:auto}article{border-bottom:2px solid var(--l);padding:14px 0}
-.z{font-size:24px;font-weight:800}button,input,.b{font:inherit;width:100%;padding:14px;margin-top:8px;border-radius:10px;border:1px solid var(--l)}
-button,.b{background:var(--r);color:#fff;border:0;font-weight:700;display:block;text-align:center;text-decoration:none}
-.s{background:#eee;color:var(--t)}header button{width:auto;margin:0;background:#fff;color:var(--r)}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;padding:8px;background:var(--f);border-top:1px solid var(--l)}nav button{margin:0}
-</style></head><body><header><b>WYK Livraison</b><button id="dispo" hidden></button></header><main id="m"></main><nav id="nav" hidden></nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="config.js"></script>
+<!doctype html>
+<html lang="fr" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://byrklytqoucdskzvcoau.supabase.co wss://byrklytqoucdskzvcoau.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="color-scheme" content="light dark">
+<title>WYK STAFF — Portail des profils professionnels</title><meta name="robots" content="noindex"><meta name="description" content="Espace des collaborateurs WYK : profils professionnels, badges numériques et CV.">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="/staff.css">
+</head><body>
+<header id="top"></header>
+<main><div class="wrap">
+  <section class="hero">
+    <div class="hero-brand" id="hb"></div>
+    <span class="eyebrow">WYK STAFF</span>
+    <h1>Votre profil professionnel, <span class="red">signé WYK</span></h1>
+    <p>Un espace pour les collaborateurs et livreurs de WYK : une page de présentation claire, un badge numérique animé, un QR code et un CV professionnel prêt à partager.</p>
+    <div class="cta" id="cta">
+      <a class="btn pri lg" href="/connexion" id="cta-login"></a>
+      <a class="btn lg" href="/inscription" id="cta-reg"></a>
+    </div>
+  </section>
+  <div id="auth" class="gate" style="display:none"></div>
+  <h2 class="sec-t">Comment ça marche</h2>
+  <p class="sec-s">Une inscription simple, validée par l'administration WYK.</p>
+  <div class="steps">
+    <div class="nm step"><h4>Déposez votre dossier</h4><p>Remplissez le formulaire d'inscription : identité, téléphone, email et mot de passe. Un numéro de dossier vous est remis.</p></div>
+    <div class="nm step"><h4>L'administration l'examine</h4><p>Suivez l'avancement à tout moment en vous connectant avec votre numéro de dossier. Un seul dossier par personne.</p></div>
+    <div class="nm step"><h4>Accédez à votre espace</h4><p>Dès l'approbation, vous recevez votre ID employé et complétez votre profil : photo, parcours, compétences.</p></div>
+  </div>
+  <div class="steps feat">
+    <div class="nm step"><h4>Une page claire</h4><p>Une présentation professionnelle de chaque membre de l'équipe WYK : poste, parcours et compétences.</p></div>
+    <div class="nm step"><h4>Un badge numérique</h4><p>Un badge animé avec QR code, à partager ou à télécharger en image et en PDF.</p></div>
+    <div class="nm step"><h4>Un CV professionnel</h4><p>Un CV soigné, mis en page sur une page, prêt à être partagé.</p></div>
+  </div>
+  <p class="info-mail mut"><span>Une question ? Écrivez-nous :</span><a href="mailto:contact@wykht.com"><b>contact@wykht.com</b></a></p>
+</div></main>
+<footer id="foot"></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/staff.js"></script>
 <script>
-const db=supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON),$=i=>document.getElementById(i);
-const h=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let onglet='offres',moi;
-const btn=(t,a,id,c='')=>`<button class="${c}" data-a="${a}" data-id="${id||''}">${t}</button>`;
-function connexion(msg=''){$('nav').hidden=$('dispo').hidden=true;$('m').innerHTML=`<h2>Connexion livreur</h2><p>${h(msg)}</p><input id="e" type="email" placeholder="Email"><input id="p" type="password" placeholder="Mot de passe">${btn('Se connecter','login')}`}
-async function voir(){
- const {data:{session}}=await db.auth.getSession();if(!session)return connexion();
- const r=await db.from('livreurs').select('*').maybeSingle();if(r.error)return $('m').textContent='Pas de connexion. Réessayez.';
- moi=r.data;if(!moi||!moi.actif){await db.auth.signOut();return connexion('Compte non autorisé.')}
- $('dispo').hidden=$('nav').hidden=false;$('dispo').textContent=moi.disponible?'Disponible':'Indisponible';
- $('nav').innerHTML=[['offres','Nouvelles'],['cours','En cours'],['fini','Historique']].map(([k,t])=>btn(t,'onglet',k,k==onglet?'':'s')).join('');
- let q;
- if(onglet=='offres')q=await db.rpc('offres');
- else{q=db.from('missions').select('*').order('cree_le',{ascending:false}).limit(50);q=await(onglet=='fini'?q.in('statut',['livree','annulee']):q.not('statut','in','(livree,annulee)'))}
- if(q.error)return $('m').textContent='Chargement impossible. Réessayez.';
- $('m').innerHTML=q.data.map(carte).join('')||`<p>${onglet=='offres'?(moi.disponible?'Aucune commande dans vos zones pour le moment.':'Touchez « Indisponible » en haut pour recevoir des commandes.'):'Rien ici.'}</p>`;
-}
-function carte(c){
- let x=`<article><div class="z">${h(c.zone)}</div><div>Commande ${h(c.order_ref)}, frais ${h(c.frais)} HTG</div>`;
- if(onglet=='offres')return x+`<div>${c.nb} article(s)</div>${btn('Accepter la livraison','accepter',c.id)}</article>`;
- x+=`<p><b>${h(c.client)}</b><br>${h(c.adresse)}<br>${h(c.repere)}</p>`;
- if(onglet=='fini')return x+`<b>${h(c.statut)}</b></article>`;
- x+=`<p>${c.paye?'Déjà payé':'À vérifier / encaisser : '+h(c.total)+' HTG'} (${h(c.paiement)})</p><a class="b s" href="tel:${h(c.telephone)}">Appeler le client</a>`;
- if(c.statut=='acceptee')x+=btn('J’ai récupéré le colis','recuperee',c.id);
- if(c.statut=='recuperee'||c.statut=='probleme')x+=btn('Partir en livraison','en_route',c.id);
- if(c.statut=='en_route')x+=`<input id="c${c.id}" inputmode="numeric" maxlength="4" placeholder="Code du client"><input id="n${c.id}" placeholder="Reçu par"><label>Photo (facultatif)<input id="f${c.id}" type="file" accept="image/*" capture="environment"></label>${btn('Confirmer la livraison','livrer',c.id)}`;
- return x+(c.statut=='probleme'?`<p>Problème signalé : ${h(c.motif)}</p>`:btn('Signaler un problème','probleme',c.id,'s'))+'</article>';
-}
-async function reduire(f){
- const i=await createImageBitmap(f),k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement('canvas');
- c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);
- return new Promise(r=>c.toBlob(r,'image/jpeg',.7));
-}
-async function action(a,id){
- if(a=='login'){const {error}=await db.auth.signInWithPassword({email:$('e').value,password:$('p').value});if(error)return connexion('Email ou mot de passe incorrect.')}
- else if(a=='onglet')onglet=id;
- else{
-  let r;
-  if(a=='dispo')r=await db.rpc('disponibilite',{v:!moi.disponible});
-  else if(a=='accepter')r=await db.rpc('accepter',{m:id});
-  else if(a=='livrer'){
-   const code=$('c'+id).value.trim(),nom=$('n'+id).value.trim(),f=$('f'+id).files[0];if(!code||!nom)return alert('Entrez le code et le nom.');
-   let photo=null;
-   if(f){const d=new FormData();d.append('file',await reduire(f));d.append('upload_preset',CFG.PRESET);
-    const u=await fetch(`https://api.cloudinary.com/v1_1/${CFG.CLOUD}/image/upload`,{method:'POST',body:d});if(!u.ok)return alert('Photo non envoyée.');photo=(await u.json()).secure_url}
-   r=await db.rpc('livrer',{m:id,saisi:code,nom,photo});if(!r.error&&r.data!='ok')return alert(r.data);
-  }else{const p=a=='probleme'?prompt('Quel problème ? (client injoignable, adresse incorrecte, absent, reporté)'):null;if(a=='probleme'&&!p)return;r=await db.rpc('avancer',{m:id,s:a,pourquoi:p})}
-  if(r.error||r.data===false)alert('Action impossible. La commande a peut-être déjà été prise.');
- }
- voir();
-}
-document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;b.disabled=true;try{await action(b.id=='dispo'?'dispo':b.dataset.a,b.dataset.id)}catch(_){alert('Pas de connexion. Réessayez.')}b.disabled=false});
-setInterval(()=>{if(moi&&onglet=='offres'&&!document.hidden)voir()},30000);voir();
-</script></body></html>
+(async function(){
+  var u=await S.shell('index');
+  document.getElementById('hb').innerHTML=S.themed(S.WORD,S.WORD_D,'WYK');
+  document.getElementById('cta-login').innerHTML=S.ic('lock')+'Se connecter';
+  document.getElementById('cta-reg').innerHTML=S.ic('plus')+'S\'inscrire';
+  if(u){
+    document.getElementById('cta').style.display='none';
+    var nm=S.me?S.me.full_name+' · '+S.me.employee_code:(S.isSyn(u.email)?'':u.email);
+    var h=document.getElementById('auth');h.style.display='';
+    h.innerHTML='<section class="nm card" style="text-align:center"><h3 style="justify-content:center">'+S.ic('user')+'Vous êtes connecté</h3><p class="mut" style="margin-bottom:18px">'+S.esc(nm)+'</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn pri" href="/moi">'+S.ic('user')+'Mon profil</a>'+(S.admin?'<a class="btn" href="/admin">'+S.ic('grid')+'Espace administrateur</a>':'')+'</div></section>';
+  }else if(S.q('session')==='expiree'){
+    var g=document.getElementById('auth');g.style.display='';g.innerHTML='<div class="msg">Votre session a expiré par sécurité. Reconnectez-vous avec le bouton ci-dessus.</div>';
+  }
+})();
+</script>
+</body></html>
